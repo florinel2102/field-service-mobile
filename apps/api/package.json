@@ -1,0 +1,29 @@
+{
+  "name": "@field-service-mobile/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "seed:demo": "tsx --env-file-if-exists=.env src/infrastructure/mongo/run-seed.ts",
+    "test:integration": "tsx --test test/integration/*.test.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1176.0",
+    "@aws-sdk/s3-request-presigner": "^3.1176.0",
+    "@fastify/jwt": "^10.2.8",
+    "@fastify/multipart": "^10.1.9",
+    "fastify": "^5.12.8",
+    "mongodb": "^7.9.1",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@testcontainers/mongodb": "^12.2.2",
+    "@types/node": "^24.19.2",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3"
+  }
+}
